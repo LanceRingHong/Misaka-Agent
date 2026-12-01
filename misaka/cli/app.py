@@ -114,6 +114,9 @@ def _parser(extension_commands=None):
 
     pn = sub.add_parser("panel", help="Open the Misaka Network panel (default in a terminal)")
     pn.add_argument("--diagnostics", action="store_true", help="Record detailed traces for new chat panes")
+    gui = sub.add_parser("gui", help="打开中文图形界面（本地浏览器，支持 Windows / macOS / Linux）")
+    gui.add_argument("--port", type=int, default=0, help="本地端口；默认自动选择")
+    gui.add_argument("--no-browser", action="store_true", help="启动后不自动打开浏览器")
     ch = sub.add_parser("chat", help="Chat with Last Order, or with a Sister via --as")
     ch.add_argument("--model", help="Override the model")
     ch.add_argument("--diagnostics", action="store_true", help="Record a detailed trace for this chat")
@@ -904,7 +907,13 @@ def _cmd_uninstall(args):
     sys.exit(uninstall.run(mode=args.mode, assume_yes=args.yes, dry_run=args.dry_run))
 
 
+def _cmd_gui(args):
+    from misaka.ui.gui.server import serve
+    return serve(port=args.port, open_browser=not args.no_browser)
+
+
 COMMANDS = {
+    "gui": _cmd_gui,
     "setup": _cmd_setup,
     "update": _cmd_update,
     "uninstall": _cmd_uninstall,
