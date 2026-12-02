@@ -273,6 +273,10 @@
             ]
           },
           "description": "Skill names to hide on one surface, keyed by its name."
+        },
+        "copy_cap_mb": {
+          "type": "integer",
+          "description": "Megabytes of detached skill copies one session may hold. Default: 200."
         }
       },
       "description": "MISAKA's skill index: more skill folders, and skills to hide. A list of skill paths is not read here."
@@ -732,6 +736,22 @@
         }
       },
       "description": "Document reading."
+    },
+    "gui": {
+      "type": "object",
+      "properties": {
+        "modelCatalog": {
+          "description": "Models the browser workbench last read from each provider, kept so the picker opens without a request."
+        },
+        "modelSelection": {
+          "description": "The browser workbench's model shortlist: which providers are enabled and which models are pinned, per provider."
+        },
+        "terminal": {
+          "type": "string",
+          "description": "Terminal the browser workbench opens: \"auto\", or one of the installed terminals it lists. Default: auto."
+        }
+      },
+      "description": "The browser workbench (misaka gui)."
     },
     "mcp": {
       "type": "object",
